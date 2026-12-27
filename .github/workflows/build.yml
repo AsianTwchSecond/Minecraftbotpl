@@ -16,8 +16,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14'
-      - run: gradle build
+      - run: unzip -o MarlowNPC.zip
+      - run: gradle build -p MarlowNPC
       - uses: actions/upload-artifact@v4
         with:
           name: MarlowNPC
-          path: build/libs/*.jar
+          path: MarlowNPC/build/libs/*.jar
